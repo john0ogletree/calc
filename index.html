@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src https://css.jao.life 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src https://css.jao.life 'unsafe-inline'; script-src 'unsafe-inline'; worker-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="A private calculator. No cookies, no tracking, no saved data.">
+  <meta name="description" content="A private calculator that works offline. No cookies, no tracking, no saved calculations.">
   <meta name="robots" content="noindex, nofollow">
   <title>Calculator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M22 30V25a10 10 0 0 1 20 0v5' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='17' y='29' width='30' height='23' rx='6' fill='%23fff'/%3E%3C/svg%3E">
@@ -58,7 +58,7 @@
       <button type="button" class="key equals" data-action="equals" aria-label="Equals">=</button>
     </div>
 
-    <p class="note">No cookies. No tracking. No saved data.</p>
+    <p class="note">No cookies. No tracking. No saved calculations. Works offline.</p>
     <noscript><p class="note">JavaScript is off. This calculator needs JavaScript to work.</p></noscript>
   </main>
 
@@ -499,6 +499,13 @@
 
       render();
     })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>

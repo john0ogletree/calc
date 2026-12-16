@@ -4,6 +4,13 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-16
 
+### 02:00 UTC
+
+- Add a service worker so the calculator opens and works offline.
+- Keep the shared stylesheet in the service worker cache for offline use.
+- Allow the page's own worker in the content security policy.
+- Update the privacy note, meta description and README for offline use.
+
 ### 01:20 UTC
 
 - Move the calculator styles into the shared stylesheet at `css.jao.life/kernel.css` and remove the inline style block from the page.
