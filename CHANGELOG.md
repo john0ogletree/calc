@@ -4,6 +4,11 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-16
 
+### 01:20 UTC
+
+- Move the calculator styles into the shared stylesheet at `css.jao.life/kernel.css` and remove the inline style block from the page.
+- Use the `page-calc` class on the body so the shared stylesheet applies to the page.
+
 ### 01:16 UTC
 
 - Load the shared stylesheet from `https://css.jao.life/kernel.css` and allow it in the content security policy.
