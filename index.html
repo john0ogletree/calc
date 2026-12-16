@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A private, self-contained calculator. No network, no tracking, no saved data.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Calculator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M22 30V25a10 10 0 0 1 20 0v5' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='17' y='29' width='30' height='23' rx='6' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #edf3f7;
+      --glow-a: rgba(13, 148, 136, .18);
+      --glow-b: rgba(59, 130, 246, .13);
+      --panel: rgba(255, 255, 255, .94);
+      --panel-border: rgba(15, 23, 42, .10);
+      --screen: #f5f8fb;
+      --screen-border: rgba(15, 23, 42, .09);
+      --text: #0f1e2e;
+      --muted: #5b7185;
+      --key: #ffffff;
+      --key-border: #dbe5ee;
+      --key-hover: #f2f7fb;
+      --func: #e8f0f6;
+      --func-border: #d2e0eb;
+      --func-hover: #dce8f2;
+      --op: #e2f3ef;
+      --op-border: #bfe4dc;
+      --op-hover: #d2ece5;
+      --op-text: #0b6b5f;
+      --accent: #0f766e;
+      --accent-hover: #0b615a;
+      --accent-text: #ffffff;
+      --error: #b42318;
+      --focus: #0284c7;
+      --shadow: 0 24px 60px -20px rgba(15, 23, 42, .35), 0 2px 6px rgba(15, 23, 42, .06);
+      --key-shadow: 0 1px 1px rgba(15, 23, 42, .06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #060d18;
+        --glow-a: rgba(20, 184, 166, .17);
+        --glow-b: rgba(56, 189, 248, .11);
+        --panel: rgba(14, 26, 43, .96);
+        --panel-border: rgba(148, 163, 184, .16);
+        --screen: #091321;
+        --screen-border: rgba(148, 163, 184, .14);
+        --text: #eff6fb;
+        --muted: #8ea4b9;
+        --key: #16253a;
+        --key-border: rgba(148, 163, 184, .16);
+        --key-hover: #1c2f48;
+        --func: #1b2c43;
+        --func-border: rgba(148, 163, 184, .16);
+        --func-hover: #223750;
+        --op: #143a3c;
+        --op-border: rgba(94, 234, 212, .22);
+        --op-hover: #1a484b;
+        --op-text: #7fe8d8;
+        --accent: #2dd4bf;
+        --accent-hover: #5eead4;
+        --accent-text: #042f2e;
+        --error: #ff8a80;
+        --focus: #7dd3fc;
+        --shadow: 0 30px 70px -24px rgba(0, 0, 0, .8), 0 2px 8px rgba(0, 0, 0, .35);
+        --key-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding-top: max(.5rem, env(safe-area-inset-top));
+      padding-right: max(.5rem, env(safe-area-inset-right));
+      padding-bottom: max(.5rem, env(safe-area-inset-bottom));
+      padding-left: max(.5rem, env(safe-area-inset-left));
+      background:
+        radial-gradient(circle at 12% 10%, var(--glow-a), transparent 40%),
+        radial-gradient(circle at 88% 90%, var(--glow-b), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .calculator {
+      width: min(94vw, 92vmin, 30rem, 62vh);
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(.5rem, 2vmin, .9rem);
+      padding: clamp(.55rem, 2.8vmin, 1.25rem);
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: clamp(1rem, 4.2vmin, 2.1rem);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: 0 clamp(.15rem, .8vmin, .35rem);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      min-width: 0;
+    }
+
+    .brand svg {
+      flex: none;
+      width: clamp(.85rem, 2.8vmin, 1.15rem);
+      height: auto;
+      color: var(--accent);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(.75rem, 2.6vmin, .95rem);
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .2rem .45rem;
+      border: 1px solid var(--op-border);
+      border-radius: 999px;
+      background: var(--op);
+      color: var(--op-text);
+      font-size: clamp(.58rem, 2.1vmin, .72rem);
+      font-weight: 650;
+      letter-spacing: .05em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge::before {
+      content: "";
+      width: .38em;
+      height: .38em;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .display {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: clamp(.15rem, .8vmin, .35rem);
+      padding: clamp(.55rem, 2.4vmin, 1rem) clamp(.7rem, 3vmin, 1.15rem);
+      overflow: hidden;
+      text-align: right;
+      background: var(--screen);
+      border: 1px solid var(--screen-border);
+      border-radius: clamp(.7rem, 3vmin, 1.3rem);
+    }
+
+    .history {
+      min-height: 1.25em;
+      overflow: hidden;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: clamp(.68rem, 2.5vmin, .92rem);
+      line-height: 1.25;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .result {
+      display: block;
+      overflow: hidden;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: clamp(1.9rem, 9.5vmin, 3.4rem);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.03em;
+      line-height: 1.08;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .result[data-size="md"] {
+      font-size: clamp(1.6rem, 8vmin, 2.9rem);
+    }
+
+    .result[data-size="sm"] {
+      font-size: clamp(1.3rem, 6.4vmin, 2.25rem);
+    }
+
+    .result[data-size="xs"] {
+      font-size: clamp(1rem, 4.8vmin, 1.6rem);
+      letter-spacing: -.02em;
+    }
+
+    .result.is-error {
+      color: var(--error);
+      letter-spacing: -.01em;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(.25rem, 1.5vmin, .7rem);
+    }
+
+    .key {
+      appearance: none;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: 1.25 / 1;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--key-border);
+      border-radius: clamp(.55rem, 2.4vmin, 1.1rem);
+      background: var(--key);
+      color: var(--text);
+      box-shadow: var(--key-shadow);
+      cursor: pointer;
+      font: inherit;
+      font-size: clamp(1.05rem, 4.5vmin, 1.6rem);
+      font-weight: 600;
+      line-height: 1;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .14s ease, border-color .14s ease, transform .08s ease;
+    }
+
+    .key.func {
+      background: var(--func);
+      border-color: var(--func-border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .key.op {
+      background: var(--op);
+      border-color: var(--op-border);
+      color: var(--op-text);
+      font-weight: 650;
+    }
+
+    .key.equals {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 750;
+    }
+
+    @media (hover: hover) {
+      .key:hover {
+        background: var(--key-hover);
+      }
+
+      .key.func:hover {
+        background: var(--func-hover);
+      }
+
+      .key.op:hover {
+        background: var(--op-hover);
+      }
+
+      .key.equals:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+    }
+
+    .key:active {
+      transform: scale(.96);
+    }
+
+    .key:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(.62rem, 2.1vmin, .76rem);
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .key {
+        transition: none;
+      }
+    }
+
+    @media (min-width: 1600px) and (min-height: 900px) {
+      .calculator {
+        width: min(94vw, 92vmin, 36rem, 62vh);
+      }
+    }
+
+    @media (min-width: 2400px) and (min-height: 1300px) {
+      .calculator {
+        width: min(94vw, 92vmin, 44rem, 62vh);
+      }
+    }
+
+    @media (max-height: 420px), (max-width: 260px) {
+      body {
+        padding-top: max(.25rem, env(safe-area-inset-top));
+        padding-right: max(.25rem, env(safe-area-inset-right));
+        padding-bottom: max(.25rem, env(safe-area-inset-bottom));
+        padding-left: max(.25rem, env(safe-area-inset-left));
+      }
+
+      .calculator {
+        width: min(96vw, 96vmin);
+        gap: .3rem;
+        padding: .35rem;
+        border-radius: .95rem;
+      }
+
+      .topbar,
+      .note {
+        display: none;
+      }
+
+      .display {
+        gap: .08rem;
+        padding: .3rem .45rem;
+        border-radius: .6rem;
+      }
+
+      .history {
+        font-size: .55rem;
+        line-height: 1.15;
+      }
+
+      .result,
+      .result[data-size="md"] {
+        font-size: clamp(1.05rem, 7.2vh, 1.9rem);
+      }
+
+      .result[data-size="sm"],
+      .result[data-size="xs"] {
+        font-size: clamp(.9rem, 5.6vh, 1.45rem);
+      }
+
+      .keys {
+        gap: .18rem;
+      }
+
+      .key {
+        aspect-ratio: auto;
+        height: clamp(1.05rem, 8.2vh, 2.7rem);
+        border-radius: .55rem;
+        font-size: clamp(.75rem, 4.4vh, 1.1rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="calculator" aria-label="Calculator">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
+          <path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"></path>
+          <circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <h1>Calculator</h1>
+      </div>
+      <span class="badge">Private</span>
+    </header>
+
+    <div class="display">
+      <div class="history" id="history" aria-hidden="true"></div>
+      <output class="result" id="result" aria-label="Result" aria-live="polite" aria-atomic="true" data-size="lg">0</output>
+    </div>
+
+    <div class="keys" role="group" aria-label="Calculator keys">
+      <button type="button" class="key func" data-action="clear" aria-label="Clear all">AC</button>
+      <button type="button" class="key func" data-action="backspace" aria-label="Backspace">⌫</button>
+      <button type="button" class="key func" data-action="percent" aria-label="Percent">%</button>
+      <button type="button" class="key op" data-op="÷" aria-label="Divide">÷</button>
+
+      <button type="button" class="key" data-digit="7">7</button>
+      <button type="button" class="key" data-digit="8">8</button>
+      <button type="button" class="key" data-digit="9">9</button>
+      <button type="button" class="key op" data-op="×" aria-label="Multiply">×</button>
+
+      <button type="button" class="key" data-digit="4">4</button>
+      <button type="button" class="key" data-digit="5">5</button>
+      <button type="button" class="key" data-digit="6">6</button>
+      <button type="button" class="key op" data-op="−" aria-label="Subtract">−</button>
+
+      <button type="button" class="key" data-digit="1">1</button>
+      <button type="button" class="key" data-digit="2">2</button>
+      <button type="button" class="key" data-digit="3">3</button>
+      <button type="button" class="key op" data-op="+" aria-label="Add">+</button>
+
+      <button type="button" class="key func" data-action="negate" aria-label="Change sign">±</button>
+      <button type="button" class="key" data-digit="0">0</button>
+      <button type="button" class="key" data-digit="." aria-label="Decimal point">.</button>
+      <button type="button" class="key equals" data-action="equals" aria-label="Equals">=</button>
+    </div>
+
+    <p class="note">No network. No tracking. No saved data.</p>
+    <noscript><p class="note">JavaScript is off. This calculator needs JavaScript to work.</p></noscript>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const historyEl = document.getElementById("history");
+      const resultEl = document.getElementById("result");
+      const keysEl = document.querySelector(".keys");
+      const MAX_DIGITS = 15;
+      const OPERATORS = new Set(["+", "−", "×", "÷"]);
+
+      const state = {
+        tokens: [],
+        entry: "0",
+        entering: false,
+        justEvaluated: false,
+        equation: "",
+        lastOp: null,
+        lastOperand: null,
+        error: false
+      };
+
+      function formatNumber(value) {
+        if (Object.is(value, -0)) value = 0;
+        const abs = Math.abs(value);
+
+        if (abs !== 0 && (abs >= 1e12 || abs < 1e-9)) {
+          return value.toExponential(11).replace(/\.?0+e/, "e");
+        }
+
+        return Number(value.toPrecision(12)).toString();
+      }
+
+      function formatTokens(tokens) {
+        return tokens.map((token) => typeof token === "number" ? formatNumber(token) : token).join(" ");
+      }
+
+      function resetAll() {
+        state.tokens = [];
+        state.entry = "0";
+        state.entering = false;
+        state.justEvaluated = false;
+        state.equation = "";
+        state.lastOp = null;
+        state.lastOperand = null;
+        state.error = false;
+      }
+
+      function clearLastOperation() {
+        state.lastOp = null;
+        state.lastOperand = null;
+      }
+
+      function startFreshIfNeeded() {
+        if (state.justEvaluated) {
+          state.tokens = [];
+          state.equation = "";
+          state.justEvaluated = false;
+          state.entry = "0";
+          state.entering = false;
+          clearLastOperation();
+        }
+      }
+
+      function countDigits(text) {
+        return (text.match(/\d/g) || []).length;
+      }
+
+      function toggleEntrySign() {
+        if (parseFloat(state.entry) === 0) return;
+
+        if (state.entry.startsWith("-")) {
+          state.entry = state.entry.slice(1);
+        } else {
+          state.entry = "-" + state.entry;
+        }
+      }
+
+      function pressDigit(digit) {
+        if (state.error) resetAll();
+        startFreshIfNeeded();
+
+        if (!state.entering) {
+          state.entry = digit;
+          state.entering = true;
+          return;
+        }
+
+        if (countDigits(state.entry) >= MAX_DIGITS) return;
+
+        if (state.entry === "0") {
+          state.entry = digit;
+        } else if (state.entry === "-0") {
+          state.entry = "-" + digit;
+        } else {
+          state.entry += digit;
+        }
+      }
+
+      function pressDecimal() {
+        if (state.error) resetAll();
+        startFreshIfNeeded();
+
+        if (!state.entering) {
+          state.entry = "0.";
+          state.entering = true;
+          return;
+        }
+
+        if (!state.entry.includes(".")) {
+          state.entry += ".";
+        }
+      }
+
+      function pressOperator(op) {
+        if (state.error) return;
+
+        if (state.justEvaluated) {
+          state.tokens = [];
+          state.equation = "";
+          state.justEvaluated = false;
+          state.entering = false;
+          clearLastOperation();
+        }
+
+        if (!state.entering) {
+          if (state.tokens.length > 0) {
+            state.tokens[state.tokens.length - 1] = op;
+            return;
+          }
+
+          const value = parseFloat(state.entry);
+          state.tokens.push(value, op);
+          state.entry = formatNumber(value);
+          state.entering = false;
+          return;
+        }
+
+        const value = parseFloat(state.entry);
+        state.tokens.push(value, op);
+        state.entry = formatNumber(value);
+        state.entering = false;
+      }
+
+      function pressNegate() {
+        if (state.error) return;
+
+        if (state.justEvaluated) {
+          state.tokens = [];
+          state.equation = "";
+          state.justEvaluated = false;
+          state.entering = false;
+          clearLastOperation();
+          toggleEntrySign();
+          return;
+        }
+
+        if (!state.entering) {
+          if (state.tokens.length >= 2) {
+            const index = state.tokens.length - 2;
+            const value = state.tokens[index];
+            if (typeof value === "number" && value !== 0) {
+              state.tokens[index] = -value;
+              state.entry = formatNumber(-value);
+            }
+          } else {
+            toggleEntrySign();
+          }
+          return;
+        }
+
+        toggleEntrySign();
+      }
+
+      function pressPercent() {
+        if (state.error) return;
+
+        if (state.justEvaluated) {
+          state.tokens = [];
+          state.equation = "";
+          state.justEvaluated = false;
+          state.entering = false;
+          clearLastOperation();
+          const value = parseFloat(state.entry) / 100;
+          state.entry = formatNumber(value);
+          return;
+        }
+
+        if (!state.entering) {
+          if (state.tokens.length >= 2) {
+            const index = state.tokens.length - 2;
+            const value = state.tokens[index];
+            if (typeof value === "number") {
+              const next = value / 100;
+              state.tokens[index] = next;
+              state.entry = formatNumber(next);
+            }
+          } else {
+            const value = parseFloat(state.entry) / 100;
+            state.entry = formatNumber(value);
+          }
+          return;
+        }
+
+        const value = parseFloat(state.entry);
+        const lastIndex = state.tokens.length - 1;
+        const lastOp = lastIndex >= 0 ? state.tokens[lastIndex] : null;
+        const base = lastIndex >= 1 ? state.tokens[lastIndex - 1] : null;
+        let next = value / 100;
+
+        if ((lastOp === "+" || lastOp === "−") && typeof base === "number") {
+          next = base * value / 100;
+        }
+
+        state.entry = formatNumber(next);
+        if (state.tokens.length === 0) {
+          state.entering = false;
+        }
+      }
+
+      function pressBackspace() {
+        if (state.error) {
+          resetAll();
+          return;
+        }
+
+        if (state.justEvaluated) {
+          state.tokens = [];
+          state.equation = "";
+          state.justEvaluated = false;
+          state.entering = true;
+          clearLastOperation();
+        }
+
+        if (!state.entering) {
+          if (state.tokens.length >= 2) {
+            const operand = state.tokens[state.tokens.length - 2];
+            state.tokens.splice(-2, 2);
+            state.entry = formatNumber(operand);
+            state.entering = true;
+            return;
+          }
+          state.entering = true;
+        }
+
+        if (state.entry.length <= 1) {
+          state.entry = "0";
+          return;
+        }
+
+        state.entry = state.entry.slice(0, -1);
+        if (state.entry === "" || state.entry === "-") {
+          state.entry = "0";
+        }
+      }
+
+      function evaluate(tokens) {
+        const values = [tokens[0]];
+        const addOps = [];
+
+        for (let i = 1; i < tokens.length; i += 2) {
+          const op = tokens[i];
+          const next = tokens[i + 1];
+
+          if (op === "×" || op === "÷") {
+            const left = values.pop();
+            if (op === "÷" && next === 0) {
+              throw new RangeError("Divide by zero");
+            }
+            values.push(op === "×" ? left * next : left / next);
+          } else {
+            addOps.push(op);
+            values.push(next);
+          }
+        }
+
+        let result = values[0];
+        for (let i = 0; i < addOps.length; i += 1) {
+          result = addOps[i] === "+" ? result + values[i + 1] : result - values[i + 1];
+        }
+
+        return result;
+      }
+
+      function pressEquals() {
+        if (state.error) return;
+
+        if (state.justEvaluated) {
+          if (!state.lastOp || state.lastOperand === null) return;
+
+          const left = parseFloat(state.entry);
+          const expression = [left, state.lastOp, state.lastOperand];
+          finishEvaluation(expression);
+          return;
+        }
+
+        let expression;
+        if (state.entering) {
+          expression = state.tokens.concat([parseFloat(state.entry)]);
+        } else if (state.tokens.length > 0) {
+          const previous = state.tokens[state.tokens.length - 2];
+          expression = state.tokens.concat([previous]);
+        } else {
+          expression = [parseFloat(state.entry)];
+        }
+
+        finishEvaluation(expression);
+      }
+
+      function finishEvaluation(expression) {
+        const equation = expression.map((token) => typeof token === "number" ? formatNumber(token) : token).join(" ") + " =";
+
+        try {
+          const result = evaluate(expression);
+          if (!Number.isFinite(result)) throw new RangeError("Not finite");
+
+          const lastOp = expression.length >= 3 ? expression[expression.length - 2] : null;
+          const lastOperand = expression.length >= 3 ? expression[expression.length - 1] : null;
+
+          state.entry = formatNumber(result);
+          state.tokens = [];
+          state.entering = false;
+          state.justEvaluated = true;
+          state.equation = equation;
+          state.lastOp = lastOp;
+          state.lastOperand = lastOperand;
+          state.error = false;
+        } catch (error) {
+          state.tokens = [];
+          state.entering = false;
+          state.justEvaluated = false;
+          state.equation = equation;
+          state.entry = "Error";
+          state.error = true;
+          clearLastOperation();
+        }
+      }
+
+      function render() {
+        historyEl.textContent = state.equation || (state.tokens.length ? formatTokens(state.tokens) : "");
+        resultEl.textContent = state.entry;
+        resultEl.classList.toggle("is-error", state.error);
+
+        const length = state.entry.length;
+        if (length > 15) {
+          resultEl.dataset.size = "xs";
+        } else if (length > 12) {
+          resultEl.dataset.size = "sm";
+        } else if (length > 9) {
+          resultEl.dataset.size = "md";
+        } else {
+          resultEl.dataset.size = "lg";
+        }
+      }
+
+      function runAction(action) {
+        switch (action) {
+          case "clear":
+            resetAll();
+            break;
+          case "backspace":
+            pressBackspace();
+            break;
+          case "percent":
+            pressPercent();
+            break;
+          case "negate":
+            pressNegate();
+            break;
+          case "equals":
+            pressEquals();
+            break;
+          default:
+            return;
+        }
+        render();
+      }
+
+      keysEl.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+
+        if (button.dataset.digit !== undefined) {
+          pressDigit(button.dataset.digit);
+          render();
+        } else if (OPERATORS.has(button.dataset.op)) {
+          pressOperator(button.dataset.op);
+          render();
+        } else if (button.dataset.action) {
+          runAction(button.dataset.action);
+        }
+
+        if (event.detail > 0) button.blur();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+        const key = event.key;
+        const target = event.target;
+        const onButton = target instanceof HTMLButtonElement;
+
+        if (onButton && (key === "Enter" || key === " ")) return;
+
+        let handled = true;
+
+        if (key >= "0" && key <= "9") {
+          pressDigit(key);
+        } else if (key === "." || key === ",") {
+          pressDecimal();
+        } else if (key === "+") {
+          pressOperator("+");
+        } else if (key === "-") {
+          pressOperator("−");
+        } else if (key === "*" || key === "x" || key === "X") {
+          pressOperator("×");
+        } else if (key === "/") {
+          pressOperator("÷");
+        } else if (key === "%") {
+          pressPercent();
+        } else if (key === "Enter" || key === "=") {
+          pressEquals();
+        } else if (key === "Backspace") {
+          pressBackspace();
+        } else if (key === "Escape" || key === "Delete") {
+          resetAll();
+        } else {
+          handled = false;
+        }
+
+        if (handled) {
+          event.preventDefault();
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
