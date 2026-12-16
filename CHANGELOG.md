@@ -4,6 +4,11 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-16
 
+### 01:16 UTC
+
+- Load the shared stylesheet from `https://css.jao.life/kernel.css` and allow it in the content security policy.
+- Update the privacy note, meta description and README for the shared stylesheet.
+
 ### 01:06 UTC
 
 - Add a workflow that moves this repo's pointer in the root repo when `main` changes.

@@ -4,7 +4,7 @@ A private calculator at [calc.jao.life](https://calc.jao.life).
 
 ## What this is
 
-One self-contained `index.html` file. The styles and script sit inside the page. It has no build step, no npm, no network requests, no cookies and no saved data. It loads no outside files, and a strict content security policy blocks outside content.
+One `index.html` file with the calculator styles and script inside the page. It loads the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), like the other sites. It has no build step, no npm, no cookies and no saved data. The only request to another site is for that stylesheet, and a strict content security policy blocks all other outside content.
 
 The calculator uses standard operator precedence. It also supports decimals, percent, sign change, backspace, repeated equals and keyboard input. It follows the light or dark setting of the device and scales from smartwatch screens to TVs.
 
