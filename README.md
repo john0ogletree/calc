@@ -13,4 +13,6 @@ The calculator uses standard operator precedence. It also supports decimals, per
 - `index.html` — the calculator page.
 - `CNAME` — the subdomain name for GitHub Pages.
 
+The workflow in `.github/workflows/update-root-submodule.yml` moves this repo's pointer in [Link-in-bio](https://github.com/john0ogletree/Link-in-bio) when `main` changes.
+
 The sites have no build step and no npm.
