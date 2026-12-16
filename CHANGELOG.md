@@ -4,6 +4,12 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-16
 
+### 15:40 UTC
+
+- Show a share card from `media.jao.life/calc/og.png` when the calculator is shared.
+- Add the canonical link and the Open Graph and Twitter card tags.
+- Add the share card to the README.
+
 ### 02:00 UTC
 
 - Add a service worker so the calculator opens and works offline.
