@@ -4,6 +4,12 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-17
 
+### 19:28 UTC
+
+- Add a local Privacy policy footer link below the calculator.
+- Hide the footer on very short or narrow screens and in print.
+- Bump the page cache to v4.
+
 ### 19:15 UTC
 
 - Remove the data repo and its shared script. Remove data.jao.life from the content security policy and stop caching the shared data files.
