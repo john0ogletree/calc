@@ -4,6 +4,12 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-17
 
+### 19:40 UTC
+
+- Load the tab icon from `media.jao.life/calc/favicon.svg` instead of an inline data URL.
+- Allow `media.jao.life` in the content security policy for images.
+- Bump the page cache to v5.
+
 ### 19:28 UTC
 
 - Add a local Privacy policy footer link below the calculator.
