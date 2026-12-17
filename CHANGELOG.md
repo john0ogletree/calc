@@ -4,6 +4,12 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-17
 
+### 18:32 UTC
+
+- Add the global footer from data.jao.life and allow data.jao.life in the content security policy.
+- Keep the shared data script and data file in the service worker cache for offline use.
+- Bump the page cache to v2.
+
 ### 18:10 UTC
 
 - Remove the workflow that moved this repo's pointer in the root repo.
