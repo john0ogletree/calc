@@ -4,6 +4,11 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-17
 
+### 19:15 UTC
+
+- Remove the data repo and its shared script. Remove data.jao.life from the content security policy and stop caching the shared data files.
+- Bump the page cache to v3.
+
 ### 18:32 UTC
 
 - Add the global footer from data.jao.life and allow data.jao.life in the content security policy.

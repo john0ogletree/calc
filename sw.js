@@ -1,12 +1,8 @@
-// Keeps the calculator page, its shared stylesheet and the shared data files
-// so it opens and shows the global footer with no network.
+// Keeps the calculator page and its shared stylesheet so it opens with no network.
 // The calculator itself needs no network.
 
-const CACHE = 'calc-page-v2';
+const CACHE = 'calc-page-v3';
 const CSS = 'https://css.jao.life/kernel.css';
-const DATA_SCRIPT = 'https://data.jao.life/site.js';
-const DATA_JSON = 'https://data.jao.life/site.json';
-const SHARED = [DATA_SCRIPT, DATA_JSON];
 const FILES = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
@@ -18,15 +14,6 @@ self.addEventListener('install', (event) => {
     try {
       const style = await fetch(CSS, { mode: 'no-cors', cache: 'no-cache' });
       if (style.ok || style.type === 'opaque') await cache.put(CSS, style);
-    } catch (error) {}
-    // Keep the shared data script and data file too, for the global footer.
-    try {
-      const script = await fetch(DATA_SCRIPT, { mode: 'no-cors', cache: 'no-cache' });
-      if (script.ok || script.type === 'opaque') await cache.put(DATA_SCRIPT, script);
-    } catch (error) {}
-    try {
-      const data = await fetch(DATA_JSON, { cache: 'no-cache' });
-      if (data.ok) await cache.put(DATA_JSON, data);
     } catch (error) {}
     await self.skipWaiting();
   })());
@@ -47,8 +34,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   if (request.mode === 'navigate') {
     event.respondWith(page(request));
-  } else if (request.url === CSS || SHARED.includes(request.url)) {
-    event.respondWith(shared(request, request.url));
+  } else if (request.url === CSS) {
+    event.respondWith(style(request));
   }
 });
 
@@ -71,16 +58,16 @@ async function page(request) {
   }
 }
 
-// The network first for the shared stylesheet and data files too. The stored
-// copy answers when there is no network.
-async function shared(request, key) {
+// The network first for the shared stylesheet too. The stored copy answers
+// when there is no network.
+async function style(request) {
   const cache = await caches.open(CACHE);
   try {
     const fresh = await fetch(request, { cache: 'no-cache' });
-    if (fresh.ok || fresh.type === 'opaque') await cache.put(key, fresh.clone());
+    if (fresh.ok || fresh.type === 'opaque') await cache.put(CSS, fresh.clone());
     return fresh;
   } catch (error) {
-    const kept = await cache.match(key, { ignoreVary: true });
+    const kept = await cache.match(CSS, { ignoreVary: true });
     if (kept) return kept;
     throw error;
   }
