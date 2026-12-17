@@ -20,6 +20,4 @@ This is `calc/og.png` in the `media` repo, 1200 × 630. It is the image that oth
 - `sw.js` — keeps the page and its shared stylesheet for offline use. The cache is named `calc-page-v1`; change that name when the page changes in a way the old copy must not keep.
 - `CNAME` — the subdomain name for GitHub Pages.
 
-The workflow in `.github/workflows/update-root-submodule.yml` moves this repo's pointer in [Link-in-bio](https://github.com/john0ogletree/Link-in-bio) when `main` changes.
-
 The sites have no build step and no npm.

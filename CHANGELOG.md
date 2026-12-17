@@ -2,6 +2,13 @@
 
 Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
+## 2026-12-17
+
+### 18:10 UTC
+
+- Remove the workflow that moved this repo's pointer in the root repo.
+- Remove the workflow note from the README.
+
 ## 2026-12-16
 
 ### 15:40 UTC
