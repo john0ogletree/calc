@@ -1,0 +1,24 @@
+{
+  "name": "Calculator",
+  "short_name": "Calculator",
+  "description": "A private calculator that works offline. No cookies, no tracking, no saved calculations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#060d18",
+  "theme_color": "#060d18",
+  "icons": [
+    {
+      "src": "https://media.jao.life/calc/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://media.jao.life/calc/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
