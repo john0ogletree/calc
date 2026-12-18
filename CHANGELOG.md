@@ -4,6 +4,13 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-18
 
+### 00:29 UTC
+
+- Remove the noindex tag, so search engines can list the calculator.
+- Allow the page to fetch its own files in the content security policy.
+- Set a 12px floor on the small text, so the title, badge, note and footer stay legible on phones.
+- Bump the page cache to v8.
+
 ### 00:18 UTC
 
 - Darken the muted text in light mode, so the function keys meet the contrast rule.
