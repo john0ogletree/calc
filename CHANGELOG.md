@@ -4,6 +4,10 @@ Notable changes to calc.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-18
 
+### 00:18 UTC
+
+- Darken the muted text in light mode, so the function keys meet the contrast rule.
+
 ### 00:05 UTC
 
 - The calculator panel now scales with the screen at every size, and its parts size from the panel width.
