@@ -4,6 +4,10 @@ Notable changes to calc.jao.life. Dates and times are Eastern Time (Augusta, Geo
 
 ## 2026-12-19
 
+### 23:48 ET
+
+- Use colon responsive class names on the calculator page, such as `max-w-300:text-23`, `max-h-480:gap-4`, `compact:p-35rem`, `print:hidden`, `motion-reduce:transition-none-2` and `can-hover:hover-bg-key-hover`. The page looks the same. Bump the cache to `calc-page-v14`.
+
 ### 23:05 ET
 
 - Share more duplicate utility classes in `css.jao.life/kernel.css`, so the calculator page uses fewer class names and the shared stylesheet is smaller. The page looks the same. Bump the cache to `calc-page-v13`.
