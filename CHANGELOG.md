@@ -4,6 +4,10 @@ Notable changes to calc.jao.life. Dates and times are Eastern Time (Augusta, Geo
 
 ## 2026-12-19
 
+### 22:08 ET
+
+- Share duplicate utility classes in `css.jao.life/kernel.css`, so the calculator page uses fewer class names and the shared stylesheet is smaller. The page looks the same. Bump the cache to `calc-page-v12`.
+
 ### 21:49 ET
 
 - Go back to one global utility-first stylesheet. Remove the local `page.css` file, put the calculator page styles in `css.jao.life/kernel.css` as utility classes, and load only the shared stylesheet. Remove the page's own stylesheet from the content security policy and the service worker cache. Bump the cache to `calc-page-v11`.
