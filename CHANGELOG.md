@@ -2,6 +2,15 @@
 
 Notable changes to calc.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-20
+
+### 22:05 ET
+
+- Replace the footer with the shared one: an About note, the updated date, links to `jao.life`, Updates and the privacy policy, and the Auto, Light and Dark theme switch. The footer still hides on compact screens. Add the shared `404.html`.
+- Load the shared helper script `https://css.jao.life/site.js` from the head and allow `https://css.jao.life` in the content security policy. The theme choice is saved in this browser only under `jao-theme`; calculations are still not saved.
+- Keep `https://css.jao.life/site.js` in the service worker beside the stylesheet for offline use. Bump the cache to `calc-page-v15`.
+- Update the README.
+
 ## 2026-12-19
 
 ### 23:48 ET
