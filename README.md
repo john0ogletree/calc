@@ -17,7 +17,7 @@ This is `calc/og.png` in the `media` repo, 1200 × 630. It is the image that oth
 ## Files
 
 - `index.html` — the calculator page.
-- `sw.js` — keeps the page, the shared stylesheet and the shared helper script for offline use. The cache is named `calc-page-v17`; change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — keeps the page, the shared stylesheet and the shared helper script for offline use. The page shows the work in progress notice in the calculator card under the header and in the footer. The cache is named `calc-page-v18`; change that name when the page changes in a way the old copy must not keep.
 - `404.html` — the shared not-found page.
 - `manifest.webmanifest` — the name, colours, app icons and screenshots used when the page is added to a home screen.
 - `CNAME` — the subdomain name for GitHub Pages.
