@@ -2,24 +2,60 @@
 
 A private calculator at [calc.jao.life](https://calc.jao.life).
 
-## What this is
+## In plain words
 
-Three files: `index.html`, `sw.js` and `manifest.webmanifest`. The calculator script sits inside the page. Its styles come from the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), like the other sites, with the calculator page styles (`.page-calc`) as utility classes on the page elements. A service worker keeps the page, the shared stylesheet and the shared helper script in the browser, so the calculator opens and works with no network. It has no build step, no npm, no cookies, no tracking and no saved calculation history. The only saved value is the theme choice, kept in this browser only in local storage under `jao-theme` and never sent anywhere. The only requests to another site are for that stylesheet, the shared helper script at `js.jao.life/site.js?v=1`, the tab icon and the app icons, and a strict content security policy allows those, inline code and the page's own worker and manifest only. The helper script adds an Auto, Light and Dark switch to the footer. The footer has an About note, the updated date and links to `jao.life`, Updates and the privacy policy at `privacy.jao.life`. The tab icon, app icons and share card are in the `media` repo, served at `media.jao.life`, at `calc/favicon.svg`, `calc/icon-192.png`, `calc/icon-512.png`, `calc/apple-touch-icon.png` and `calc/og.png`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white. A web manifest lets a visitor add the calculator to a phone home screen and open it full screen, with a preview of the page in the install prompt.
+This is a simple calculator that runs only in your browser.
+Your numbers are not sent anywhere. They are not saved.
+It works on a watch, a phone, a tablet, a computer, or a TV.
 
-The calculator uses standard operator precedence. It also supports decimals, percent, sign change, backspace, repeated equals and keyboard input. It follows the light or dark setting of the device, or the choice from the footer switch (Auto, Light or Dark), and scales from smartwatch screens to TVs.
+## Words used here
 
-## Share card
+- **Style sheet:** a file that tells web pages how to look.
+- **Helper script:** a small set of instructions that the browser runs.
+- **Service worker:** a small helper that saves copies of a page and its files in the browser for offline use.
+- **Web manifest:** a small setup file. It gives a page a name, colours, and icons, and lets a visitor add the page to a phone home screen.
+- **Tab icon:** the small picture in a browser tab. **Home-screen icons:** the pictures on a phone's main screen. **Share card:** the picture shown when a link is shared.
+- **Local storage (`localStorage`):** a small storage box inside the browser. It keeps data on this device only, not on a server.
+- **Cookie:** a small file a website can ask your browser to store so it can remember you later. **Tracking:** tools that follow what you do across sites.
+- **Install prompt:** the question a device shows when you choose to add a page to the home screen.
+- **GitHub Pages:** the service that keeps the site's files online.
+
+## What it does
+
+The calculator uses the usual order of operations: multiplication and division come before addition and subtraction.
+It also handles decimals, percent, sign change, backspace, repeated equals, and keyboard input.
+It follows the light or dark setting of the device, or the choice from the footer switch: Auto, Light, or Dark.
+
+## Privacy and offline use
+
+The site sets no cookies, has no tracking, and saves no calculation history.
+The only saved choice is the theme, kept in this browser only, in local storage under `jao-theme`. It is never sent anywhere.
+
+A service worker saves the page, the shared style sheet, and the shared helper script in your browser.
+The calculator then opens and works with no network.
+
+The only requests to another site are for the shared style sheet at `css.jao.life`, the shared helper script at `js.jao.life`, the tab icon, and the home-screen icons.
+A safety rule on the page allows only those requests, code written inside the page, and the page's own worker and web manifest.
+
+The helper script adds the **Auto**, **Light**, and **Dark** buttons to the footer.
+The footer has an About note, the updated date, and links to `jao.life`, Updates, and the privacy policy at `privacy.jao.life`.
+
+## Pictures
+
+The tab icon, home-screen icons, and share card are in the `media` repo at `media.jao.life/calc/`.
+The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
+The web manifest lets a visitor add the calculator to a phone home screen and open it full screen. The install prompt shows a preview of the page.
 
 <img src="https://media.jao.life/calc/og.png" width="520" alt="The share card for the page">
 
-This is `calc/og.png` in the `media` repo, 1200 × 630. It is the image that other sites show when a link to calc.jao.life is shared.
+This is `calc/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to calc.jao.life is shared.
 
 ## Files
 
-- `index.html` — the calculator page.
-- `sw.js` — keeps the page, the shared stylesheet and the shared helper script for offline use. The page shows the work in progress notice in the calculator card under the header and in the footer. The cache is named `calc-page-v18`; change that name when the page changes in a way the old copy must not keep.
+- `index.html` — the calculator page. The calculator script sits inside the page.
+- `sw.js` — the offline helper. The saved copy is named `calc-page-v18`. Change that name when the page changes in a way the old copy must not keep.
 - `404.html` — the shared not-found page.
-- `manifest.webmanifest` — the name, colours, app icons and screenshots used when the page is added to a home screen.
-- `CNAME` — the subdomain name for GitHub Pages.
+- `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
+- `CNAME` — the file that holds the site's web address for GitHub Pages.
 
-The sites have no build step and no npm.
+The site has no build step, no ready-made code packages, and no server.
