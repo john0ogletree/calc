@@ -34,7 +34,7 @@ The only saved choice is the theme, kept in this browser only, in local storage 
 A service worker saves the page, the shared style sheet, and the shared helper script in your browser.
 The calculator then opens and works with no network.
 
-The only requests to another site are for the shared style sheet at `css.jao.life`, the shared helper script at `js.jao.life`, the tab icon, and the home-screen icons.
+The only requests to another site are for the shared style sheet at `css.jao.life`, the shared helper script at `js.jao.life`, the tab icon and home-screen icons, and the install screenshots when the install prompt asks for them.
 A safety rule on the page allows only those requests, code written inside the page, and the page's own worker and web manifest.
 
 The helper script adds the **Auto**, **Light**, and **Dark** buttons to the footer.
