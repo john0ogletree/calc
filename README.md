@@ -53,7 +53,7 @@ This is `calc/og.png` in the `media` repo, 1200 × 630. It is the picture that o
 ## Files
 
 - `index.html` — the calculator page. The calculator script sits inside the page.
-- `sw.js` — the offline helper. The saved copy is named `calc-page-v18`. Change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — the offline helper. The saved copy is named `calc-page-v19`. Change that name when the page changes in a way the old copy must not keep.
 - `404.html` — the shared not-found page.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 - `CNAME` — the file that holds the site's web address for GitHub Pages.
