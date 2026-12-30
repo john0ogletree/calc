@@ -1,10 +1,10 @@
 // Keeps the calculator page and its shared stylesheet so it opens with no network.
 // The calculator itself needs no network.
 
-const CACHE = 'calc-page-v21';
-const CSS = 'https://css.jao.life/kernel.css';
-const PAGE_CSS = 'https://css.jao.life/calc.css';
-const SCRIPT = 'https://js.jao.life/site.js?v=1';
+const CACHE = 'calc-page-v22';
+const CSS = 'https://john0ogletree.github.io/css/kernel.css';
+const PAGE_CSS = 'https://john0ogletree.github.io/css/calc.css';
+const SCRIPT = 'https://john0ogletree.github.io/js/site.js?v=1';
 const FILES = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {

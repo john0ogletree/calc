@@ -1,6 +1,6 @@
-# calc.jao.life
+# john0ogletree.github.io/calc
 
-A private calculator at [calc.jao.life](https://calc.jao.life).
+A private calculator at [john0ogletree.github.io/calc](https://john0ogletree.github.io/calc).
 
 ## In plain words
 
@@ -34,28 +34,27 @@ The only saved choice is the theme, kept in this browser only, in local storage 
 A service worker saves the page, the shared and page style sheets, and the shared helper script in your browser.
 The calculator then opens and works with no network.
 
-The only requests to another site are for the shared and page style sheets at `css.jao.life`, the shared helper script at `js.jao.life`, the tab icon and home-screen icons, and the install screenshots when the install prompt asks for them.
+The only requests to another site are for the shared and page style sheets at `john0ogletree.github.io/css`, the shared helper script at `john0ogletree.github.io/js`, the tab icon and home-screen icons, and the install screenshots when the install prompt asks for them.
 A safety rule on the page allows only those requests, code written inside the page, and the page's own worker and web manifest.
 
 The helper script adds the **Auto**, **Light**, and **Dark** buttons to the footer.
-The footer has an About note, the updated date, and links to `jao.life`, Updates, and the privacy policy at `privacy.jao.life`.
+The footer has an About note, the updated date, and links to `jao.life`, Updates, and the privacy policy at `john0ogletree.github.io/privacy`.
 
 ## Pictures
 
-The tab icon and home-screen icons are in the `icon` repo at `icon.jao.life/calc/`. The share card is in the `media` repo at `media.jao.life/calc/`.
+The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/calc/`. The share card is in the `media` repo at `john0ogletree.github.io/media/calc/`.
 The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
 The web manifest lets a visitor add the calculator to a phone home screen and open it full screen. The install prompt shows a preview of the page.
 
-<img src="https://media.jao.life/calc/og.png" width="520" alt="The share card for the page">
+<img src="https://john0ogletree.github.io/media/calc/og.png" width="520" alt="The share card for the page">
 
-This is `calc/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to calc.jao.life is shared.
+This is `calc/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to john0ogletree.github.io/calc is shared.
 
 ## Files
 
 - `index.html` — the calculator page. The calculator script sits inside the page.
-- `sw.js` — the offline helper. The saved copy is named `calc-page-v21`. Change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — the offline helper. The saved copy is named `calc-page-v22`. Change that name when the page changes in a way the old copy must not keep.
 - `404.html` — the shared not-found page.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
-- `CNAME` — the file that holds the site's web address for GitHub Pages.
 
 The site has no build step, no ready-made code packages, and no server.
