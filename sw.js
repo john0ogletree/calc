@@ -1,7 +1,7 @@
 // Keeps the calculator page and its shared stylesheet so it opens with no network.
 // The calculator itself needs no network.
 
-const CACHE = 'calc-page-v19';
+const CACHE = 'calc-page-v20';
 const CSS = 'https://css.jao.life/kernel.css';
 const PAGE_CSS = 'https://css.jao.life/calc.css';
 const SCRIPT = 'https://js.jao.life/site.js?v=1';
