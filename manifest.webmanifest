@@ -23,14 +23,14 @@
   ],
   "screenshots": [
     {
-      "src": "https://john0ogletree.github.io/media/calc/screenshot-phone.png",
+      "src": "https://john0ogletree.github.io/calc-screenshot-phone/screenshot-phone.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "The private calculator on a phone"
     },
     {
-      "src": "https://john0ogletree.github.io/media/calc/screenshot-wide.png",
+      "src": "https://john0ogletree.github.io/calc-screenshot-wide/screenshot-wide.png",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",

@@ -42,18 +42,18 @@ The footer has an About note, the updated date, and links to `john0ogletree.gith
 
 ## Pictures
 
-The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/calc/`. The share card is in the `media` repo at `john0ogletree.github.io/media/calc/`.
+The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/calc/`. The share card is in the `calc-og` repo at `john0ogletree.github.io/calc-og/og.png`.
 The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
 The web manifest lets a visitor add the calculator to a phone home screen and open it full screen. The install prompt shows a preview of the page.
 
-<img src="https://john0ogletree.github.io/media/calc/og.png" width="520" alt="The share card for the page">
+<img src="https://john0ogletree.github.io/calc-og/og.png" width="520" alt="The share card for the page">
 
-This is `calc/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to john0ogletree.github.io/calc is shared.
+This is `og.png` in the `calc-og` repo, 1200 × 630. It is the picture that other sites show when a link to john0ogletree.github.io/calc is shared.
 
 ## Files
 
 - `index.html` — the calculator page. The calculator script sits inside the page.
-- `sw.js` — the offline helper. The saved copy is named `calc-page-v23`. Change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — the offline helper. The saved copy is named `calc-page-v24`. Change that name when the page changes in a way the old copy must not keep.
 - `404.html` — the shared not-found page.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 

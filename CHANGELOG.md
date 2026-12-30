@@ -4,6 +4,10 @@ Notable changes to calc.jao.life. Dates and times are Eastern Time (Augusta, Geo
 
 ## 2026-12-30
 
+### 16:31 ET
+
+- Move the share card and install screenshots into single-file repos, update links and manifest screenshots, and bump the page cache to `calc-page-v24`.
+
 ### 14:38 ET
 
 - Update the remaining jao.life labels and description text to use the GitHub Pages addresses, and bump the saved copy to `calc-page-v23`.
