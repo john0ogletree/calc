@@ -4,6 +4,9 @@ Notable changes to calc.jao.life. Dates and times are Eastern Time (Augusta, Geo
 
 ## 2026-12-30
 
+### 12:47 ET
+
+- Load icons from `icon.jao.life`, allow `icon.jao.life` in the content security policy image list, and bump the saved copy to `calc-page-v21`.
 ### 12:18 ET
 
 - Replace utility classes on the calculator page with semantic component names and bump the saved copy to `calc-page-v20`.
