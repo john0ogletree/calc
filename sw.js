@@ -1,8 +1,9 @@
 // Keeps the calculator page and its shared stylesheet so it opens with no network.
 // The calculator itself needs no network.
 
-const CACHE = 'calc-page-v18';
+const CACHE = 'calc-page-v19';
 const CSS = 'https://css.jao.life/kernel.css';
+const PAGE_CSS = 'https://css.jao.life/calc.css';
 const SCRIPT = 'https://js.jao.life/site.js?v=1';
 const FILES = ['./', './index.html'];
 
@@ -12,7 +13,7 @@ self.addEventListener('install', (event) => {
     await cache.addAll(FILES);
     // Keep the shared stylesheet too, so the page keeps its look offline.
     // An opaque answer is enough; a failure here does not stop the page cache.
-    for (const url of [CSS, SCRIPT]) {
+    for (const url of [CSS, PAGE_CSS, SCRIPT]) {
       try {
         const shared = await fetch(url, { mode: 'no-cors', cache: 'no-cache' });
         if (shared.ok || shared.type === 'opaque') await cache.put(url, shared);
@@ -37,7 +38,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   if (request.mode === 'navigate') {
     event.respondWith(page(request));
-  } else if (request.url === CSS || request.url === SCRIPT) {
+  } else if (request.url === CSS || request.url === PAGE_CSS || request.url === SCRIPT) {
     event.respondWith(style(request));
   }
 });

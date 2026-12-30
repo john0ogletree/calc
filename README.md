@@ -31,10 +31,10 @@ It follows the light or dark setting of the device, or the choice from the foote
 The site sets no cookies, has no tracking, and saves no calculation history.
 The only saved choice is the theme, kept in this browser only, in local storage under `jao-theme`. It is never sent anywhere.
 
-A service worker saves the page, the shared style sheet, and the shared helper script in your browser.
+A service worker saves the page, the shared and page style sheets, and the shared helper script in your browser.
 The calculator then opens and works with no network.
 
-The only requests to another site are for the shared style sheet at `css.jao.life`, the shared helper script at `js.jao.life`, the tab icon and home-screen icons, and the install screenshots when the install prompt asks for them.
+The only requests to another site are for the shared and page style sheets at `css.jao.life`, the shared helper script at `js.jao.life`, the tab icon and home-screen icons, and the install screenshots when the install prompt asks for them.
 A safety rule on the page allows only those requests, code written inside the page, and the page's own worker and web manifest.
 
 The helper script adds the **Auto**, **Light**, and **Dark** buttons to the footer.
@@ -53,7 +53,7 @@ This is `calc/og.png` in the `media` repo, 1200 × 630. It is the picture that o
 ## Files
 
 - `index.html` — the calculator page. The calculator script sits inside the page.
-- `sw.js` — the offline helper. The saved copy is named `calc-page-v18`. Change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — the offline helper. The saved copy is named `calc-page-v19`. Change that name when the page changes in a way the old copy must not keep.
 - `404.html` — the shared not-found page.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 - `CNAME` — the file that holds the site's web address for GitHub Pages.
