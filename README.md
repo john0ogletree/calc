@@ -38,7 +38,7 @@ The only requests to another site are for the shared and page style sheets at `j
 A safety rule on the page allows only those requests, code written inside the page, and the page's own worker and web manifest.
 
 The helper script adds the **Auto**, **Light**, and **Dark** buttons to the footer.
-The footer has an About note, the updated date, and links to `jao.life`, Updates, and the privacy policy at `john0ogletree.github.io/privacy`.
+The footer has an About note, the updated date, and links to `john0ogletree.github.io/Link-in-bio`, Updates, and the privacy policy at `john0ogletree.github.io/privacy`.
 
 ## Pictures
 
@@ -53,7 +53,7 @@ This is `calc/og.png` in the `media` repo, 1200 × 630. It is the picture that o
 ## Files
 
 - `index.html` — the calculator page. The calculator script sits inside the page.
-- `sw.js` — the offline helper. The saved copy is named `calc-page-v22`. Change that name when the page changes in a way the old copy must not keep.
+- `sw.js` — the offline helper. The saved copy is named `calc-page-v23`. Change that name when the page changes in a way the old copy must not keep.
 - `404.html` — the shared not-found page.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 

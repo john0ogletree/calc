@@ -1,7 +1,7 @@
 // Keeps the calculator page and its shared stylesheet so it opens with no network.
 // The calculator itself needs no network.
 
-const CACHE = 'calc-page-v22';
+const CACHE = 'calc-page-v23';
 const CSS = 'https://john0ogletree.github.io/css/kernel.css';
 const PAGE_CSS = 'https://john0ogletree.github.io/css/calc.css';
 const SCRIPT = 'https://john0ogletree.github.io/js/site.js?v=1';
