@@ -4,6 +4,10 @@ Notable changes to calc.jao.life. Dates and times are Eastern Time (Augusta, Geo
 
 ## 2026-12-29
 
+### 23:11 ET
+
+- Center the badge text in the calculator header.
+
 ### 18:10 ET
 
 - Use utility classes only for the page styles, shared footer, work-in-progress notice and 404 page. Remove the old class hooks from the markup and script, load `site.js?v=2`, and bump the cache to `calc-page-v19`.
