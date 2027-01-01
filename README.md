@@ -25,16 +25,17 @@ It works on a watch, a phone, a tablet, a computer, or a TV.
 The calculator uses the usual order of operations: multiplication and division come before addition and subtraction.
 It also handles decimals, percent, sign change, backspace, repeated equals, and keyboard input.
 It follows the light or dark setting of the device, or the choice from the footer switch: Auto, Light, or Dark.
+The page loads the shared search box from `john0ogletree.github.io/search/search.embed.js`. It highlights the words that match on the page.
 
 ## Privacy and offline use
 
 The site sets no cookies, has no tracking, and saves no calculation history.
 The only saved choice is the theme, kept in this browser only, in local storage under `jao-theme`. It is never sent anywhere.
 
-A service worker saves the page, the shared and page style sheets, and the shared helper script in your browser.
+A service worker saves the page, the shared and page style sheets, the shared helper script, and the search box script in your browser.
 The calculator then opens and works with no network.
 
-The only requests to another site are for the shared and page style sheets at `john0ogletree.github.io/css`, the shared helper script at `john0ogletree.github.io/js`, the tab icon and home-screen icons, and the install screenshots when the install prompt asks for them.
+The only requests to another site are for the shared and page style sheets at `john0ogletree.github.io/css`, the shared helper script at `john0ogletree.github.io/js`, the search box script at `john0ogletree.github.io/search`, the tab icon and home-screen icons, and the install screenshots when the install prompt asks for them.
 A safety rule on the page allows only those requests, code written inside the page, and the page's own worker and web manifest.
 
 The helper script adds the **Auto**, **Light**, and **Dark** buttons to the footer.
